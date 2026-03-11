@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# preload cpu to power up
+for i in oneextra $(awk '/^processor/{print "x"}' /proc/cpuinfo) ; do
+	timeout 10 burnMMX &
+done
+timeout 10 burnMMX
+wait
+timeout 20 burnMMX
+
+PAPI_EVENTS="PAPI_TOT_INS PAPI_TOT_CYC" ./operatortest
+PAPI_EVENTS="PAPI_TOT_INS PAPI_TOT_CYC" ./operatortest
+PAPI_EVENTS="PAPI_TOT_INS PAPI_TOT_CYC" ./operatortest
+
+while read events
+do
+	PAPI_EVENTS="${events% }" ./operatortest
+done < zzzsched

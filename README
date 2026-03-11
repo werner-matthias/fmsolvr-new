@@ -1,1 +1,27 @@
-fmsolvr new
+Out-Of-Tree Builds
+==================
+
+In the desired build directory, create a Makefile containing
+
+    SRCROOT = path/to/fmsolvr
+    include $(SRCROOT)/Makefile
+
+The SRCROOT can be relative or absolute, the build directory
+can be below the source or anywhere else in the filesystem.
+All additional settings should still go to Makefile.local in
+the build directory.
+
+
+Installing googletest locally
+=============================
+
+If there is no systemwide googletest installation available,
+create a local clone from github:
+
+    git clone https://github.com/google/googletest.git ~/some/path/googletest
+
+and in Makefile.local set
+
+    GTEST_SRC = $(HOME)/some/path/googletest/googletest
+
+(Yes, this is a googletest subdirectory inside the googletest repository.)
